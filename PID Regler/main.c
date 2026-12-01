@@ -17,3 +17,16 @@ int main(void) {
     }
 
     fprintf(datei, "Schritt,Temperatur,Solltemperatur,Heizleistung\n");
+
+    for (int i = 1; i <= 100; i++) {
+        double fehler = solltemperatur - temperatur;
+        integral += fehler;
+        double aenderung = fehler - letzter_fehler;
+        double heizleistung = kp * fehler + ki * integral + kd * aenderung;
+        letzter_fehler = fehler;
+
+        if (heizleistung > 1.0) {
+            heizleistung = 1.0;
+        } else if (heizleistung < 0.0) {
+            heizleistung = 0.0;
+        }
