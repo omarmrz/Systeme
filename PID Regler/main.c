@@ -30,3 +30,15 @@ int main(void) {
         } else if (heizleistung < 0.0) {
             heizleistung = 0.0;
         }
+
+        temperatur += 0.6 * heizleistung - 0.1;
+
+        fprintf(datei, "%d,%.2f,%.2f,%.2f\n",
+                i, temperatur, solltemperatur, heizleistung * 100.0);
+        printf("Schritt: %d | Temperatur: %.2f C | Heizung: %.1f %%\n",
+               i, temperatur, heizleistung * 100.0);
+    }
+
+    fclose(datei);
+    return 0;
+}
